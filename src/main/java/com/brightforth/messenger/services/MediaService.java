@@ -35,6 +35,7 @@ public class MediaService {
     private static final Pattern MONTH = Pattern.compile("^\\d{4}-\\d{2}$");
     private static final Pattern NAME = Pattern.compile("^[0-9a-f-]{36}\\.[a-z0-9]{1,5}$");
 
+    private final UploadLimit uploadLimit;
     private final FileStorage fileStorage;
     private final StorageProperties props;
 
@@ -81,7 +82,7 @@ public class MediaService {
             throw new IllegalArgumentException("Invalid media folder");
         }
 
-        long max = props.getMaxFileSize().toBytes();
+        long max = uploadLimit.bytes(props.getMaxFileSize().toBytes());
         try (InputStream raw = file.getInputStream();
              PushbackInputStream in = new PushbackInputStream(raw, 16)) {
 

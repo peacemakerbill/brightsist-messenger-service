@@ -42,6 +42,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AttachmentService {
 
+    private final UploadLimit uploadLimit;
     private final AttachmentRepository attachmentRepository;
     private final MongoTemplate mongoTemplate;
     private final FileStorage fileStorage;
@@ -66,9 +67,9 @@ public class AttachmentService {
             throw HttpStatusException.forbidden("You are not a member of this chat");
         }
 
-        long max = props.getMaxFileSize().toBytes();
+        long max = uploadLimit.bytes(props.getMaxFileSize().toBytes());
         if (file.getSize() > max) {
-            throw HttpStatusException.tooLarge("File is larger than " + props.getMaxFileSize().toMegabytes() + " MB");
+            throw HttpStatusException.tooLarge("File is larger than " + UploadLimit.say(max));
         }
 
         String fileName = sanitizeFileName(file.getOriginalFilename());
@@ -115,9 +116,9 @@ public class AttachmentService {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("A non-empty file is required");
         }
-        long max = props.getMaxFileSize().toBytes();
+        long max = uploadLimit.bytes(props.getMaxFileSize().toBytes());
         if (file.getSize() > max) {
-            throw HttpStatusException.tooLarge("File is larger than " + props.getMaxFileSize().toMegabytes() + " MB");
+            throw HttpStatusException.tooLarge("File is larger than " + UploadLimit.say(max));
         }
 
         String fileName = sanitizeFileName(file.getOriginalFilename());

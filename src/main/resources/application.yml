@@ -4,8 +4,9 @@ server:
 spring:
   servlet:
     multipart:
-      max-file-size: ${STORAGE_MAX_FILE_SIZE:50MB}
-      max-request-size: ${STORAGE_MAX_REQUEST_SIZE:60MB}
+      # The ceiling only. What people may send is set on the admin dashboard.
+      max-file-size: 210MB
+      max-request-size: 220MB
   application:
     name: brightforth-messenger-service
   config:
@@ -81,7 +82,7 @@ storage:
     directory: ${STORAGE_NETWORK_DIRECTORY:BrightForth}/messenger
     require-mount: ${STORAGE_NETWORK_REQUIRE_MOUNT:true}
   public-base-url: ${STORAGE_PUBLIC_BASE_URL:http://localhost:9103}
-  max-file-size: ${STORAGE_MAX_FILE_SIZE:50MB}
+  max-file-size: 200MB
   url-ttl: ${STORAGE_URL_TTL:6h}
   unclaimed-ttl: ${STORAGE_UNCLAIMED_TTL:24h}
   signing-secret: ${STORAGE_SIGNING_SECRET:}
