@@ -32,9 +32,8 @@ spec:
             - {name: FUNDING_SERVICE_URL, value: "http://funding:9104"}
             - {name: WALLET_SERVICE_URL, value: "http://wallet:9105"}
             - {name: STORAGE_MODE, value: "LOCAL"}
-            - {name: STORAGE_ROOT, value: "/data/files"}
+            - {name: STORAGE_ROOT, value: "/data/files/messenger"}
             - {name: STORAGE_ALLOWED_ROOTS, value: "/data/files"}
-            - {name: CALLS_RECORDINGS_DIR, value: "/data/files/recordings"}
             - {name: CALLS_RECORDINGS_DIR, value: "/data/files/recordings"}
             - {name: LIVEKIT_API_URL, value: "http://livekit:7880"}
           volumeMounts:
