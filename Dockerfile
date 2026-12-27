@@ -8,6 +8,7 @@ RUN mvn -B -q -DskipTests package
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /build/target/brightforth-messenger-service-1.0.0.jar app.jar
+RUN mkdir -p /data && chown 65534:65534 /data
 USER 65534
 ENV PORT=9103
 EXPOSE 9103

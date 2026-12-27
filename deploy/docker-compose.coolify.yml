@@ -6,6 +6,12 @@ services:
       - env/production.env
     environment:
       PORT: "9103"
+      STORAGE_ROOT: /data/files
+      CALLS_RECORDINGS_DIR: /data/recordings
+    volumes:
+      - files:/data
     expose:
       - "9103"
     restart: unless-stopped
+volumes:
+  files:
