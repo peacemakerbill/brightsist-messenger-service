@@ -8,11 +8,11 @@
         <version>4.2.1</version>
         <relativePath/>
     </parent>
-    <groupId>com.brightforth</groupId>
-    <artifactId>brightforth-messenger-service</artifactId>
+    <groupId>com.brightsist</groupId>
+    <artifactId>brightsist-messenger-service</artifactId>
     <version>1.0.0</version>
-    <name>brightforth-messenger-service</name>
-    <description>Brightforth messenger service</description>
+    <name>brightsist-messenger-service</name>
+    <description>BrightSist messenger service</description>
     <properties>
         <java.version>21</java.version>
         <jjwt.version>0.12.6</jjwt.version>

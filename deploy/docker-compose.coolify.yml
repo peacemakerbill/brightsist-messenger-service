@@ -1,5 +1,5 @@
 services:
-  brightforth-messenger-service:
+  brightsist-messenger-service:
     build:
       context: ..
     env_file:

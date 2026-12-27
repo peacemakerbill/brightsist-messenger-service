@@ -93,7 +93,7 @@ function hubSocket(queues, onEvent) {
     if (closed) return;
     ws = new WebSocket(url('messenger', '/ws-messenger').replace(/^http/, 'ws'), ['v12.stomp']);
     const frame = (c, hs) => ws.send(c + '\n' + Object.entries(hs).map(([k, v]) => `${k}:${v}\n`).join('') + '\n\0');
-    ws.onopen = () => frame('CONNECT', {'accept-version': '1.2', host: 'brightforth', 'heart-beat': '0,0', Authorization: 'Bearer ' + token});
+    ws.onopen = () => frame('CONNECT', {'accept-version': '1.2', host: 'brightsist', 'heart-beat': '0,0', Authorization: 'Bearer ' + token});
     ws.onmessage = e => {
       for (const raw of String(e.data).split('\0')) {
         const f = raw.replace(/^[\r\n]+/, '');

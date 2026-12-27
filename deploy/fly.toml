@@ -1,4 +1,4 @@
-app = "brightforth-messenger-service"
+app = "brightsist-messenger-service"
 primary_region = "jnb"
 
 [build]

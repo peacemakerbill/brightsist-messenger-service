@@ -1,8 +1,8 @@
-<img src="docs/assets/banner.svg" width="100%" alt="Brightforth Messenger Service">
+<img src="docs/assets/banner.svg" width="100%" alt="BrightSist Messenger Service">
 
-# <img src="docs/assets/icons/target.svg" width="28" height="28" alt="">&nbsp;Brightforth Messenger Service
+# <img src="docs/assets/icons/target.svg" width="28" height="28" alt="">&nbsp;BrightSist Messenger Service
 
-[![CI](https://github.com/peacemakerbill/brightforth-messenger-service/actions/workflows/ci.yml/badge.svg)](https://github.com/peacemakerbill/brightforth-messenger-service/actions/workflows/ci.yml) ![Java 21](https://img.shields.io/badge/Java-21-FF5A36?labelColor=101014) ![Spring Boot 4.2](https://img.shields.io/badge/Spring%20Boot-4.2-1F7A4D?labelColor=101014) ![MongoDB database](https://img.shields.io/badge/MongoDB-database-1F7A4D?labelColor=101014) ![Port 9103](https://img.shields.io/badge/Port-9103-4B4B57?labelColor=101014)
+[![CI](https://github.com/peacemakerbill/brightsist-messenger-service/actions/workflows/ci.yml/badge.svg)](https://github.com/peacemakerbill/brightsist-messenger-service/actions/workflows/ci.yml) ![Java 21](https://img.shields.io/badge/Java-21-FF5A36?labelColor=101014) ![Spring Boot 4.2](https://img.shields.io/badge/Spring%20Boot-4.2-1F7A4D?labelColor=101014) ![MongoDB database](https://img.shields.io/badge/MongoDB-database-1F7A4D?labelColor=101014) ![Port 9103](https://img.shields.io/badge/Port-9103-4B4B57?labelColor=101014)
 
 This service handles everything conversational: direct and group chats over WebSocket, voice notes and attachments, 24-hour statuses, blocking and reporting, and voice and video calls.
 
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 ## <img src="docs/assets/icons/rocket.svg" width="22" height="22" alt="">&nbsp;Getting started
 
-To run the whole platform at once, start with the [root repository](https://github.com/peacemakerbill/brightforth). The steps below run this service by itself.
+To run the whole platform at once, start with the [root repository](https://github.com/peacemakerbill/brightsist). The steps below run this service by itself.
 
 ### 1. Install the requirements
 
@@ -109,12 +109,12 @@ Maven is not needed. The wrapper (`./mvnw`) downloads it.
 
 ### 2. Start MongoDB
 
-Brightforth needs MongoDB running as a replica set (a single node is fine). If you do not have one, Docker is the quickest way:
+BrightSist needs MongoDB running as a replica set (a single node is fine). If you do not have one, Docker is the quickest way:
 
 ```bash
-docker run -d --name brightforth-mongo -p 27017:27017 -v brightforth-mongo:/data/db mongo:8 --replSet rs0
+docker run -d --name brightsist-mongo -p 27017:27017 -v brightsist-mongo:/data/db mongo:8 --replSet rs0
 sleep 5
-docker exec brightforth-mongo mongosh --quiet --eval 'rs.initiate()'
+docker exec brightsist-mongo mongosh --quiet --eval 'rs.initiate()'
 ```
 
 If you already run `mongod` yourself, add `replication: { replSetName: rs0 }` to `/etc/mongod.conf`, restart it and run `mongosh --eval 'rs.initiate()'` once.
@@ -122,25 +122,25 @@ If you already run `mongod` yourself, add `replication: { replSetName: rs0 }` to
 ### 3. Create the keys
 
 ```bash
-git clone https://github.com/peacemakerbill/brightforth-messenger-service.git
-cd brightforth-messenger-service
+git clone https://github.com/peacemakerbill/brightsist-messenger-service.git
+cd brightsist-messenger-service
 cp .env.example .env
 ```
 
-Copy `JWT_PUBLIC_KEY` and `INTERNAL_API_KEY` from the auth service's `.env`. They must be identical. If you have not created them yet, the commands are in the [auth service setup](https://github.com/peacemakerbill/brightforth-auth-service#3-create-the-keys).
+Copy `JWT_PUBLIC_KEY` and `INTERNAL_API_KEY` from the auth service's `.env`. They must be identical. If you have not created them yet, the commands are in the [auth service setup](https://github.com/peacemakerbill/brightsist-auth-service#3-create-the-keys).
 
 ### 4. Point it at your database
 
 In `.env`, set `JWT_PUBLIC_KEY` and `INTERNAL_API_KEY` as above. `MONGODB_URI` already points at the MongoDB from step 2:
 
 ```
-MONGODB_URI=mongodb://localhost:27017/brightforth_messenger?replicaSet=rs0&directConnection=true
+MONGODB_URI=mongodb://localhost:27017/brightsist_messenger?replicaSet=rs0&directConnection=true
 ```
 
-Chat works without LiveKit. For calls on your machine, start LiveKit from the [root repository](https://github.com/peacemakerbill/brightforth) and give both the same key and secret:
+Chat works without LiveKit. For calls on your machine, start LiveKit from the [root repository](https://github.com/peacemakerbill/brightsist) and give both the same key and secret:
 
 ```bash
-cd ../brightforth
+cd ../brightsist
 cp .env.example .env        # set the LiveKit key and secret
 docker compose up -d livekit
 ```
@@ -165,7 +165,7 @@ Settings are read from environment variables, or from `.env` in the project root
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `MONGODB_URI` | yes | `mongodb://localhost:27017/brightforth_messenger?replicaSet=rs0&directConnection=true` | MongoDB connection string. Must be a replica set |
+| `MONGODB_URI` | yes | `mongodb://localhost:27017/brightsist_messenger?replicaSet=rs0&directConnection=true` | MongoDB connection string. Must be a replica set |
 | `JWT_PUBLIC_KEY` | yes |  | RSA public key that verifies tokens. Base64 DER. Same value in all six services |
 | `INTERNAL_API_KEY` | yes |  | Key for service-to-service calls. At least 32 characters. Same value in all six services |
 | `SERVER_PORT` | no | `9103` | HTTP port |
@@ -178,9 +178,9 @@ Settings are read from environment variables, or from `.env` in the project root
 | `LIVEKIT_API_SECRET` | for calls |  | At least 32 characters. Must match the LiveKit server |
 | `REDIS_URL` | several instances |  | For example `redis://localhost:6379`. Leave empty for a single instance |
 | `STORAGE_MODE` | no | `LOCAL` | `LOCAL` for a folder on this machine, `NETWORK` for a mounted share such as a NAS |
-| `STORAGE_ROOT` | no | `~/MyProjects/file-storage/BrightForth` | The shared folder in `LOCAL` mode. This service writes to its own `messenger` folder inside it. **Use a persistent volume in production** |
+| `STORAGE_ROOT` | no | `~/MyProjects/file-storage/BrightSist` | The shared folder in `LOCAL` mode. This service writes to its own `messenger` folder inside it. **Use a persistent volume in production** |
 | `STORAGE_NETWORK_MOUNT_PATH` | in `NETWORK` mode |  | Where the share is mounted, for example `/mnt/nas`. The service never mounts it |
-| `STORAGE_NETWORK_DIRECTORY` | no | `BrightForth` | The folder inside the share. This service adds `messenger` |
+| `STORAGE_NETWORK_DIRECTORY` | no | `BrightSist` | The folder inside the share. This service adds `messenger` |
 | `STORAGE_NETWORK_REQUIRE_MOUNT` | no | `true` | Refuse to write unless the mount path really is a network share |
 | `STORAGE_ALLOWED_ROOTS` | no | the two folders above | Folders an administrator may choose in the console, separated by commas |
 | `STORAGE_PUBLIC_BASE_URL` | production | `http://localhost:9103` | Public address used to build file links |
@@ -190,7 +190,7 @@ Settings are read from environment variables, or from `.env` in the project root
 | `GROUP_INVITE_BASE_URL` | production | `http://localhost:2000/#/join` | Frontend address used in group invite links |
 | `CALLS_LINK_BASE_URL` | production | `http://localhost:2000/#/call` | Frontend address used in call links |
 | `CALLS_RECORDING_ENABLED` | no | `false` | Allows call recording |
-| `CALLS_RECORDINGS_DIR` | no | `~/.brightforth/recordings` | Where recordings are written |
+| `CALLS_RECORDINGS_DIR` | no | `~/.brightsist/recordings` | Where recordings are written |
 | `MESSAGE_EDIT_WINDOW_HOURS` | no | `48` | How long a message can be edited. `0` turns editing off |
 | `STORAGE_MAX_REQUEST_SIZE` | no | `60MB` | Largest whole upload request, a little above the file limit |
 | `STORAGE_UNCLAIMED_TTL` | no | `24h` | How long an uploaded file waits for a message before it is cleaned up |
@@ -208,7 +208,7 @@ Settings are read from environment variables, or from `.env` in the project root
 
 ## <img src="docs/assets/icons/route.svg" width="22" height="22" alt="">&nbsp;API
 
-All `/api/v1` endpoints expect `Authorization: Bearer <access token>` unless they are part of signing in. `/internal` endpoints are for other Brightforth services and must not be exposed to the internet.
+All `/api/v1` endpoints expect `Authorization: Bearer <access token>` unless they are part of signing in. `/internal` endpoints are for other BrightSist services and must not be exposed to the internet.
 
 The endpoints you will use most:
 
@@ -243,7 +243,7 @@ The console is a small web page that talks to the service the way the app does. 
 
 ### Postman
 
-[`postman/Brightforth-Messenger.postman_collection.json`](postman/Brightforth-Messenger.postman_collection.json) holds a request for every route of the service, in folders that follow the paths. Import it, then:
+[`postman/BrightSist-Messenger.postman_collection.json`](postman/BrightSist-Messenger.postman_collection.json) holds a request for every route of the service, in folders that follow the paths. Import it, then:
 
 1. Open the collection variables. Set `email` and `password` to an account that exists. `baseUrl` is `http://localhost:9103` and `authUrl` is `http://localhost:9101`.
 2. Run **Login (run this first)**. Its test script stores `token` and `userId` for the other requests.
@@ -254,7 +254,7 @@ Path values such as `{{postId}}` are collection variables too: fill them in from
 ## <img src="docs/assets/icons/folder.svg" width="22" height="22" alt="">&nbsp;Project layout
 
 ```text
-src/main/java/com/brightforth/messenger/
+src/main/java/com/brightsist/messenger/
 ├── controllers/     HTTP endpoints
 ├── services/        business logic
 ├── models/          MongoDB documents, with enums in models/enums/
@@ -286,13 +286,13 @@ This is the same command CI runs on every push and pull request. This service ha
 ### Docker
 
 ```bash
-docker build -t brightforth-messenger-service .
+docker build -t brightsist-messenger-service .
 cp deploy/env/production.env.example production.env   # fill this in, do not commit it
-docker run -d --name brightforth-messenger-service --restart unless-stopped \
-  --env-file production.env -p 127.0.0.1:9103:9103 brightforth-messenger-service
+docker run -d --name brightsist-messenger-service --restart unless-stopped \
+  --env-file production.env -p 127.0.0.1:9103:9103 brightsist-messenger-service
 ```
 
-The port is bound to `127.0.0.1` on purpose. Put a reverse proxy with TLS in front of it. The [root repository](https://github.com/peacemakerbill/brightforth#deploying-to-a-server) has a complete walkthrough for running all services on one server.
+The port is bound to `127.0.0.1` on purpose. Put a reverse proxy with TLS in front of it. The [root repository](https://github.com/peacemakerbill/brightsist#deploying-to-a-server) has a complete walkthrough for running all services on one server.
 
 ### Hosting platforms
 
@@ -328,14 +328,14 @@ Starting configurations are included. They have not all been exercised against t
 
 | Repository | Contents |
 |---|---|
-| [brightforth](https://github.com/peacemakerbill/brightforth) | Start here: architecture, local setup, production deployment |
-| [brightforth-auth-service](https://github.com/peacemakerbill/brightforth-auth-service) | Accounts, sign-in, 2FA, passkeys, KYC, roles |
-| [brightforth-social-service](https://github.com/peacemakerbill/brightforth-social-service) | Profiles, feed, follows, reviews, reports |
-| **brightforth-messenger-service** (this repository) | Chats, groups, statuses, files, voice and video calls |
-| [brightforth-funding-service](https://github.com/peacemakerbill/brightforth-funding-service) | Campaigns, contributions, milestone releases, refunds |
-| [brightforth-wallet-service](https://github.com/peacemakerbill/brightforth-wallet-service) | Double-entry ledger, M-Pesa deposits, withdrawals |
-| [brightforth-ai-service](https://github.com/peacemakerbill/brightforth-ai-service) | Campaign coach, translation, scam screening |
-| [brightforth-flutter-frontend](https://github.com/peacemakerbill/brightforth-flutter-frontend) | The app, for web, Android, iOS and desktop |
+| [brightsist](https://github.com/peacemakerbill/brightsist) | Start here: architecture, local setup, production deployment |
+| [brightsist-auth-service](https://github.com/peacemakerbill/brightsist-auth-service) | Accounts, sign-in, 2FA, passkeys, KYC, roles |
+| [brightsist-social-service](https://github.com/peacemakerbill/brightsist-social-service) | Profiles, feed, follows, reviews, reports |
+| **brightsist-messenger-service** (this repository) | Chats, groups, statuses, files, voice and video calls |
+| [brightsist-funding-service](https://github.com/peacemakerbill/brightsist-funding-service) | Campaigns, contributions, milestone releases, refunds |
+| [brightsist-wallet-service](https://github.com/peacemakerbill/brightsist-wallet-service) | Double-entry ledger, M-Pesa deposits, withdrawals |
+| [brightsist-ai-service](https://github.com/peacemakerbill/brightsist-ai-service) | Campaign coach, translation, scam screening |
+| [brightsist-flutter-frontend](https://github.com/peacemakerbill/brightsist-flutter-frontend) | The app, for web, Android, iOS and desktop |
 
 ---
 

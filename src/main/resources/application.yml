@@ -8,11 +8,11 @@ spring:
       max-file-size: 210MB
       max-request-size: 220MB
   application:
-    name: brightforth-messenger-service
+    name: brightsist-messenger-service
   config:
     import: "optional:file:.env[.properties]"
   mongodb:
-    uri: ${MONGODB_URI:mongodb://localhost:27017/brightforth_messenger?replicaSet=rs0&directConnection=true}
+    uri: ${MONGODB_URI:mongodb://localhost:27017/brightsist_messenger?replicaSet=rs0&directConnection=true}
   data:
     mongodb:
       auto-index-creation: true
@@ -70,7 +70,7 @@ calls:
   link-base-url: ${CALLS_LINK_BASE_URL:http://localhost:2000/#/call}
   manage-server: false
   recording-enabled: ${CALLS_RECORDING_ENABLED:false}
-  recordings-dir: ${CALLS_RECORDINGS_DIR:${user.home}/.brightforth/recordings}
+  recordings-dir: ${CALLS_RECORDINGS_DIR:${user.home}/.brightsist/recordings}
   recordings-s3-endpoint: ${CALLS_RECORDINGS_S3_ENDPOINT:}
   recordings-s3-bucket: ${CALLS_RECORDINGS_S3_BUCKET:}
   recordings-s3-region: ${CALLS_RECORDINGS_S3_REGION:auto}
@@ -79,12 +79,12 @@ calls:
 
 storage:
   mode: ${STORAGE_MODE:LOCAL}
-  root: ${STORAGE_ROOT:${user.home}/MyProjects/file-storage/BrightForth}/messenger
-  allowed-roots: ${STORAGE_ALLOWED_ROOTS:${STORAGE_ROOT:${user.home}/MyProjects/file-storage/BrightForth},${STORAGE_NETWORK_MOUNT_PATH:/mnt/brightforth}}
+  root: ${STORAGE_ROOT:${user.home}/MyProjects/file-storage/BrightSist}/messenger
+  allowed-roots: ${STORAGE_ALLOWED_ROOTS:${STORAGE_ROOT:${user.home}/MyProjects/file-storage/BrightSist},${STORAGE_NETWORK_MOUNT_PATH:/mnt/brightsist}}
   network:
     protocol: ${STORAGE_NETWORK_PROTOCOL:SMB}
     mount-path: ${STORAGE_NETWORK_MOUNT_PATH:}
-    directory: ${STORAGE_NETWORK_DIRECTORY:BrightForth}/messenger
+    directory: ${STORAGE_NETWORK_DIRECTORY:BrightSist}/messenger
     require-mount: ${STORAGE_NETWORK_REQUIRE_MOUNT:true}
   public-base-url: ${STORAGE_PUBLIC_BASE_URL:http://localhost:9103}
   max-file-size: 200MB
