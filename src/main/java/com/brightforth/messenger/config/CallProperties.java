@@ -76,6 +76,13 @@ public class CallProperties {
     /** The same folder as the recorder sees it (the path inside the recorder's container). */
     private String recordingsEgressDir = "/out";
 
+    /** S3 compatible storage for a hosted recorder. All empty means the recorder writes to the folder itself. */
+    private String recordingsS3Endpoint = "";
+    private String recordingsS3Bucket = "";
+    private String recordingsS3Region = "auto";
+    private String recordingsS3AccessKey = "";
+    private String recordingsS3Secret = "";
+
     /** How the video is laid out: speaker (the speaker big, screen shares in front) or grid. */
     private String recordingLayout = "speaker";
 

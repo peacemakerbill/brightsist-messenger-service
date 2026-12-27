@@ -38,6 +38,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Recording calls so they can be watched later.
@@ -69,6 +71,9 @@ public class CallRecordingService {
     private final RealtimePublisher publisher;
     private final MongoTemplate mongoTemplate;
     private final RecordingStorage storage;
+    private final RecordingBucket bucket;
+    /** Recordings whose video is being fetched from storage right now. */
+    private final Set<String> fetching = ConcurrentHashMap.newKeySet();
 
     /** A recording file and what to call it, for the download endpoint. */
     public record Content(CallRecording recording, Path path) { }
@@ -103,7 +108,9 @@ public class CallRecordingService {
 
         String egressId;
         try {
-            egressId = liveKit.startRoomRecording(call.getRoomName(), egressPath(rec.getFileName()));
+            egressId = bucket.enabled()
+                    ? liveKit.startRoomRecording(call.getRoomName(), rec.getFileName(), bucket.upload())
+                    : liveKit.startRoomRecording(call.getRoomName(), egressPath(rec.getFileName()), null);
         } catch (HttpStatusException e) {
             fail(rec.getId(), "The recorder could not start");
             throw e;
@@ -263,8 +270,7 @@ public class CallRecordingService {
             }
             case "EGRESS_ENDING" -> setStatus(rec.getId(), RecordingStatus.STOPPING);
             case "EGRESS_COMPLETE", "EGRESS_LIMIT_REACHED" -> {
-                finalizeFromFile(rec, durationOf(info), null);
-                publishFinished(rec);
+                finish(rec, durationOf(info));
             }
             case "EGRESS_FAILED", "EGRESS_ABORTED" -> {
                 String why = text(info.get("error"));
@@ -324,6 +330,7 @@ public class CallRecordingService {
             LocalDateTime now = LocalDateTime.now();
             for (CallRecording rec : recordings.findByStatusIn(
                     List.of(RecordingStatus.STARTING, RecordingStatus.RECORDING, RecordingStatus.STOPPING))) {
+                if (fetching.contains(rec.getId())) continue;
                 LocalDateTime changed = rec.getUpdatedAt() == null ? rec.getCreatedAt() : rec.getUpdatedAt();
                 if (changed == null) continue;
                 long quiet = Duration.between(changed, now).getSeconds();
@@ -335,14 +342,48 @@ public class CallRecordingService {
                 if (!stuck) continue;
                 if (rec.getStatus() == RecordingStatus.STARTING) {
                     finalizeFromFile(rec, 0, "The recorder did not start. Check that the recording service is running.");
+                    publishFinished(rec);
                 } else {
-                    finalizeFromFile(rec, 0, null);
+                    finish(rec, 0);
                 }
-                publishFinished(rec);
             }
         } catch (Exception e) {
             log.warn("Could not settle recordings: {}", e.getMessage());
         }
+    }
+
+    /** Settles a recording that ended well, fetching the video first when the recorder put it in storage. */
+    private void finish(CallRecording rec, long seconds) {
+        if (!bucket.enabled()) {
+            finalizeFromFile(rec, seconds, null);
+            publishFinished(rec);
+            return;
+        }
+        if (!fetching.add(rec.getId())) return;
+        setStatus(rec.getId(), RecordingStatus.STOPPING);
+        CompletableFuture.runAsync(() -> {
+            try {
+                String problem = null;
+                try {
+                    bucket.download(rec.getFileName(), fileOf(rec));
+                } catch (IOException | RuntimeException e) {
+                    log.warn("Could not fetch recording {} from storage, it is still there as {}: {}",
+                            rec.getId(), rec.getFileName(), e.getMessage());
+                    problem = "The recording could not be fetched from storage";
+                }
+                finalizeFromFile(rec, seconds, problem);
+                publishFinished(rec);
+                if (rec.getStatus() == RecordingStatus.READY) {
+                    try {
+                        bucket.delete(rec.getFileName());
+                    } catch (IOException e) {
+                        log.warn("Could not remove {} from storage: {}", rec.getFileName(), e.getMessage());
+                    }
+                }
+            } finally {
+                fetching.remove(rec.getId());
+            }
+        });
     }
 
     // ===================================================================== helpers

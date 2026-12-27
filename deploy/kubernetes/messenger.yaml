@@ -35,6 +35,7 @@ spec:
             - {name: STORAGE_ROOT, value: "/data/files"}
             - {name: STORAGE_ALLOWED_ROOTS, value: "/data/files"}
             - {name: CALLS_RECORDINGS_DIR, value: "/data/files/recordings"}
+            - {name: CALLS_RECORDINGS_DIR, value: "/data/files/recordings"}
             - {name: LIVEKIT_API_URL, value: "http://livekit:7880"}
           volumeMounts:
             - {name: env, mountPath: /app/.env, subPath: .env, readOnly: true}

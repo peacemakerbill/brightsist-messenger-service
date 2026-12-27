@@ -265,11 +265,13 @@ public class LiveKitService {
      * @param filepath where the recorder writes the file, as the recorder sees the path
      * @return the recorder's id for the job
      */
-    public String startRoomRecording(String room, String filepath) {
+    public String startRoomRecording(String room, String filepath, Map<String, Object> upload) {
         requireConfigured();
         Map<String, Object> output = new LinkedHashMap<>();
         output.put("fileType", "MP4");
         output.put("filepath", filepath);
+        // A hosted recorder uploads to storage instead of writing to a folder.
+        if (upload != null) output.put("s3", upload);
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("roomName", room);
         body.put("layout", props.getRecordingLayout());
