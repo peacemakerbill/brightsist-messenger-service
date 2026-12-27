@@ -68,6 +68,13 @@ public class Erasure {
             if (path != null) files.deleteQuietly(path);
         }
         mongo.remove(by("uploaderId", id), "hub_attachments");
+        for (Document s : mongo.find(by("_id", id), Document.class, "hub_sound_settings")) {
+            for (Document tone : s.getList("tones", Document.class, java.util.List.of())) {
+                String path = tone.getString("storagePath");
+                if (path != null) files.deleteQuietly(path);
+            }
+        }
+        mongo.remove(by("_id", id), "hub_sound_settings");
         Update gone = new Update().set("isDeleted", true).set("isDeletedForEveryone", true);
         for (String f : new String[] {"content", "mediaUrl", "attachmentId", "fileName", "fileSize", "mimeType", "location"}) gone.unset(f);
         mongo.updateMulti(by("senderId", id), gone, "hub_messages");

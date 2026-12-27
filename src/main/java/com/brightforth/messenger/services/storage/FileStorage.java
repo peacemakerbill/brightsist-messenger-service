@@ -91,6 +91,14 @@ public class FileStorage {
         return write(in, "chats/" + chatId + "/" + YearMonth.now(), UUID.randomUUID().toString(), maxBytes);
     }
 
+    /** A person's own ringtone or notification sound, kept under tones/{userId}/ and served only to them. */
+    public StoredFile storeTone(InputStream in, String userId, long maxBytes) {
+        if (userId == null || !SAFE_SEGMENT.matcher(userId).matches()) {
+            throw new IllegalArgumentException("Invalid user id");
+        }
+        return write(in, "tones/" + userId, UUID.randomUUID().toString(), maxBytes);
+    }
+
     /**
      * Public media (group photos and the like): random name plus a safe
      * extension, kept under public/{folder}/{yyyy-MM}/. Served without a
