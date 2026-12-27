@@ -25,6 +25,22 @@ public class SoundSettings {
     private int volume = 80;
     private String chatStyle = "fresh";
     private boolean wallpaper = true;
+    private String waitingTone = "pulse";
+    private boolean popups = true;
+    private boolean popupText = true;
+    private boolean quiet = false;
+    private boolean ringWhenQuiet = true;
+    private boolean enterSends = true;
+    private boolean clock24 = true;
+    private boolean bigEmoji = true;
+    private boolean swipeReply = true;
+    private boolean confirmCall = false;
+    private boolean startMuted = false;
+    private boolean cameraOff = false;
+    /** Minutes after midnight. */
+    private int quietFrom = 1320;
+    private int quietTo = 420;
+    private int textSize = 1;
 
     /** A different message sound for one chat: chat id to tone id. */
     private Map<String, String> chatTones = new LinkedHashMap<>();

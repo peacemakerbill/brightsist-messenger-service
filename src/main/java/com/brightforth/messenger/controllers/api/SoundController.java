@@ -54,6 +54,21 @@ public class SoundController {
         s.setPlayInApp(wanted.isPlayInApp());
         s.setPlaySent(wanted.isPlaySent());
         s.setWallpaper(wanted.isWallpaper());
+        s.setWaitingTone(key(wanted.getWaitingTone(), s.getWaitingTone()));
+        s.setPopups(wanted.isPopups());
+        s.setPopupText(wanted.isPopupText());
+        s.setQuiet(wanted.isQuiet());
+        s.setRingWhenQuiet(wanted.isRingWhenQuiet());
+        s.setEnterSends(wanted.isEnterSends());
+        s.setClock24(wanted.isClock24());
+        s.setBigEmoji(wanted.isBigEmoji());
+        s.setSwipeReply(wanted.isSwipeReply());
+        s.setConfirmCall(wanted.isConfirmCall());
+        s.setStartMuted(wanted.isStartMuted());
+        s.setCameraOff(wanted.isCameraOff());
+        s.setQuietFrom(Math.max(0, Math.min(1439, wanted.getQuietFrom())));
+        s.setQuietTo(Math.max(0, Math.min(1439, wanted.getQuietTo())));
+        s.setTextSize(Math.max(0, Math.min(2, wanted.getTextSize())));
         s.setVolume(Math.max(0, Math.min(100, wanted.getVolume())));
         Map<String, String> chats = new LinkedHashMap<>();
         if (wanted.getChatTones() != null) {
@@ -121,6 +136,7 @@ public class SoundController {
         s.getTones().remove(tone);
         // Anything that used this sound goes back to the standard one.
         if (id.equals(s.getRingtone())) s.setRingtone("classic");
+        if (id.equals(s.getWaitingTone())) s.setWaitingTone("pulse");
         if (id.equals(s.getMessageTone())) s.setMessageTone("pop");
         if (id.equals(s.getGroupTone())) s.setGroupTone("drop");
         if (id.equals(s.getSentTone())) s.setSentTone("tick");
@@ -159,6 +175,21 @@ public class SoundController {
         out.put("volume", s.getVolume());
         out.put("chatStyle", s.getChatStyle());
         out.put("wallpaper", s.isWallpaper());
+        out.put("waitingTone", s.getWaitingTone());
+        out.put("popups", s.isPopups());
+        out.put("popupText", s.isPopupText());
+        out.put("quiet", s.isQuiet());
+        out.put("ringWhenQuiet", s.isRingWhenQuiet());
+        out.put("enterSends", s.isEnterSends());
+        out.put("clock24", s.isClock24());
+        out.put("bigEmoji", s.isBigEmoji());
+        out.put("swipeReply", s.isSwipeReply());
+        out.put("confirmCall", s.isConfirmCall());
+        out.put("startMuted", s.isStartMuted());
+        out.put("cameraOff", s.isCameraOff());
+        out.put("quietFrom", s.getQuietFrom());
+        out.put("quietTo", s.getQuietTo());
+        out.put("textSize", s.getTextSize());
         out.put("chatTones", s.getChatTones());
         List<Map<String, Object>> tones = s.getTones().stream()
                 .map(t -> Map.<String, Object>of("id", t.getId(), "name", t.getName(),
