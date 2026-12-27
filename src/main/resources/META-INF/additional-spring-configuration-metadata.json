@@ -21,7 +21,7 @@
       "name": "livekit.url",
       "type": "java.lang.String",
       "description": "WebSocket URL of the LiveKit server that clients join for calls and meetings. Env: LIVEKIT_URL.",
-      "defaultValue": "ws://localhost:9107"
+      "defaultValue": "ws://localhost:9100"
     },
     {
       "name": "livekit.api-key",

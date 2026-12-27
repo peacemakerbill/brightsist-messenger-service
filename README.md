@@ -172,8 +172,8 @@ Settings are read from environment variables, or from `.env` in the project root
 | `ALLOWED_ORIGINS` | production | `http://localhost:*,http://127.0.0.1:*` | Origins allowed by CORS, comma separated |
 | `CONSOLE_ENABLED` | no | `true` | Serves the test console at `/console`. **Set to `false` in production** |
 | `AUTH_SERVICE_URL` | production | `http://localhost:9101` | Base URL of the auth service |
-| `LIVEKIT_URL` | for calls | `ws://localhost:9107` | WebSocket address clients connect to. `wss://` in production |
-| `LIVEKIT_API_URL` | for calls | `http://localhost:9107` | HTTP address this service uses to reach LiveKit |
+| `LIVEKIT_URL` | for calls | `ws://localhost:9100` | WebSocket address clients connect to. `wss://` in production |
+| `LIVEKIT_API_URL` | for calls | `http://localhost:9100` | HTTP address this service uses to reach LiveKit |
 | `LIVEKIT_API_KEY` | for calls |  | Must match the LiveKit server |
 | `LIVEKIT_API_SECRET` | for calls |  | At least 32 characters. Must match the LiveKit server |
 | `REDIS_URL` | several instances |  | For example `redis://localhost:6379`. Leave empty for a single instance |

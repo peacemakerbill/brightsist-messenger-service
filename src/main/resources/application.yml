@@ -31,7 +31,7 @@ app:
   allowed-origins: ${ALLOWED_ORIGINS:http://localhost:*,http://127.0.0.1:*}
 
 livekit:
-  url: ${LIVEKIT_URL:ws://localhost:9107}
+  url: ${LIVEKIT_URL:ws://localhost:9100}
   api-key: ${LIVEKIT_API_KEY:}
   api-secret: ${LIVEKIT_API_SECRET:}
 
@@ -63,8 +63,8 @@ group-invite:
   link-base-url: ${GROUP_INVITE_BASE_URL:http://localhost:2000/#/join}
 
 calls:
-  livekit-url: ${LIVEKIT_URL:ws://localhost:9107}
-  livekit-api-url: ${LIVEKIT_API_URL:http://localhost:9107}
+  livekit-url: ${LIVEKIT_URL:ws://localhost:9100}
+  livekit-api-url: ${LIVEKIT_API_URL:http://localhost:9100}
   api-key: ${LIVEKIT_API_KEY:}
   api-secret: ${LIVEKIT_API_SECRET:}
   link-base-url: ${CALLS_LINK_BASE_URL:http://localhost:2000/#/call}
