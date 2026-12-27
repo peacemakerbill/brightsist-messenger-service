@@ -75,6 +75,7 @@ public class Erasure {
             }
         }
         mongo.remove(by("_id", id), "hub_sound_settings");
+        mongo.remove(by("userId", id), "hub_chat_flags");
         Update gone = new Update().set("isDeleted", true).set("isDeletedForEveryone", true);
         for (String f : new String[] {"content", "mediaUrl", "attachmentId", "fileName", "fileSize", "mimeType", "location"}) gone.unset(f);
         mongo.updateMulti(by("senderId", id), gone, "hub_messages");
